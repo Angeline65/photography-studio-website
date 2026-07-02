@@ -77,6 +77,9 @@ export default function AdminContactPage() {
             <Input label="Studio Address" value={form.contact_address} onChange={(e) => setForm({ ...form, contact_address: e.target.value })} />
             <Input label="Business Hours" value={form.contact_hours} onChange={(e) => setForm({ ...form, contact_hours: e.target.value })} />
             <Input label="Google Maps Embed URL" value={form.contact_map_embed} onChange={(e) => setForm({ ...form, contact_map_embed: e.target.value })} />
+            <p className="text-xs text-charcoal-500 mt-1">
+              Paste any Google Maps URL (share link, place URL, or embed URL). It will be automatically converted.
+            </p>
           </div>
         </div>
 
