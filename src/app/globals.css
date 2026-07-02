@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Light mode colors (default) */
+  --bg-primary: #f5f0eb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8e3de;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #6b6b6b;
+  --border-color: #d4d0cb;
+}
+
+.dark {
+  /* Dark mode colors */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #2a2a2a;
+  --text-primary: #f5f0eb;
+  --text-secondary: #9a9a9a;
+  --text-muted: #6b6b6b;
+  --border-color: #2a2a2a;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Theme-aware color overrides */
+@layer base {
+  /* Light mode (default) */
+  :root {
+    --charcoal-50: #0a0a0a;
+    --charcoal-100: #111111;
+    --charcoal-200: #1a1a1a;
+    --charcoal-300: #333333;
+    --charcoal-400: #4a4a4a;
+    --charcoal-500: #666666;
+    --charcoal-600: #999999;
+    --charcoal-700: #cccccc;
+    --charcoal-800: #e5e5e5;
+    --charcoal-900: #f5f5f5;
+    
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-muted: #6b6b6b;
+    --bg-primary: #f5f0eb;
+    --bg-secondary: #ffffff;
+    --border-color: #d4d0cb;
+  }
+
+  /* Dark mode */
+  .dark {
+    --charcoal-50: #f5f5f5;
+    --charcoal-100: #e5e5e5;
+    --charcoal-200: #cccccc;
+    --charcoal-300: #999999;
+    --charcoal-400: #666666;
+    --charcoal-500: #3a3a3a;
+    --charcoal-600: #2a2a2a;
+    --charcoal-700: #1a1a1a;
+    --charcoal-800: #111111;
+    --charcoal-900: #0a0a0a;
+    
+    --text-primary: #f5f0eb;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6b6b6b;
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --border-color: #2a2a2a;
+  }
+}
+
+@layer components {
+  /* Apply theme colors to common Tailwind classes */
+  .bg-charcoal-900 { background-color: var(--charcoal-900) !important; }
+  .bg-charcoal-800 { background-color: var(--charcoal-800) !important; }
+  .bg-charcoal-700 { background-color: var(--charcoal-700) !important; }
+  .bg-charcoal-600 { background-color: var(--charcoal-600) !important; }
+  .bg-charcoal-500 { background-color: var(--charcoal-500) !important; }
+
+  .text-white { color: var(--text-primary) !important; }
+  .text-charcoal-100 { color: var(--charcoal-100) !important; }
+  .text-charcoal-200 { color: var(--charcoal-200) !important; }
+  .text-charcoal-300 { color: var(--charcoal-300) !important; }
+  .text-charcoal-400 { color: var(--charcoal-400) !important; }
+  .text-charcoal-500 { color: var(--charcoal-500) !important; }
+
+  .border-charcoal-600 { border-color: var(--charcoal-600) !important; }
+  .border-charcoal-700 { border-color: var(--charcoal-700) !important; }
+}
