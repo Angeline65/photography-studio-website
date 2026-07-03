@@ -5,7 +5,6 @@ import { getSupabase } from '@/lib/supabase';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import toast from 'react-hot-toast';
-import { revalidateSite } from '../actions';
 
 export default function AdminContactPage() {
   const [loading, setLoading] = useState(true);
@@ -55,7 +54,6 @@ export default function AdminContactPage() {
       await supabase.from('site_settings').update({ value }).eq('key', key);
     }
 
-    await revalidateSite();
     toast.success('Contact information updated');
     setSaving(false);
   }
@@ -77,9 +75,6 @@ export default function AdminContactPage() {
             <Input label="Studio Address" value={form.contact_address} onChange={(e) => setForm({ ...form, contact_address: e.target.value })} />
             <Input label="Business Hours" value={form.contact_hours} onChange={(e) => setForm({ ...form, contact_hours: e.target.value })} />
             <Input label="Google Maps Embed URL" value={form.contact_map_embed} onChange={(e) => setForm({ ...form, contact_map_embed: e.target.value })} />
-            <p className="text-xs text-charcoal-500 mt-1">
-              Paste any Google Maps URL (share link, place URL, or embed URL). It will be automatically converted.
-            </p>
           </div>
         </div>
 

@@ -7,49 +7,12 @@ interface ContactSectionProps {
   settings?: Record<string, string>;
 }
 
-// Helper function to convert any Google Maps URL to embeddable format
-function convertToEmbedUrl(url: string): string {
-  if (!url) return '';
-  
-  // If it's already an embed URL, return as-is
-  if (url.includes('/maps/embed')) {
-    return url;
-  }
-  
-  // Extract coordinates from various Google Maps URL formats
-  // Format 1: @lat,lng,zoom
-  const coordMatch = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-  if (coordMatch) {
-    const lat = coordMatch[1];
-    const lng = coordMatch[2];
-    return `https://maps.google.com/maps?q=${lat},${lng}&output=embed`;
-  }
-  
-  // Format 2: place name or address in the URL
-  const placeMatch = url.match(/\/place\/([^\/]+)/);
-  if (placeMatch) {
-    const placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
-    return `https://maps.google.com/maps?q=${encodeURIComponent(placeName)}&output=embed`;
-  }
-  
-  // Format 3: search query
-  const searchMatch = url.match(/[?&]q=([^&]+)/);
-  if (searchMatch) {
-    const query = decodeURIComponent(searchMatch[1]);
-    return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
-  }
-  
-  // Fallback: try to use the entire URL as a query
-  return `https://maps.google.com/maps?q=${encodeURIComponent(url)}&output=embed`;
-}
-
 export default function ContactSection({ settings }: ContactSectionProps) {
   const phone = settings?.contact_phone || '+91 98765 43210';
   const email = settings?.contact_email || 'hello@photographystudio.in';
   const address = settings?.contact_address || '42, Creative Lane, Bandra West, Mumbai, Maharashtra 400050';
   const hours = settings?.contact_hours || 'Mon – Fri: 9:00 AM – 7:00 PM | Sat: 10:00 AM – 5:00 PM';
   const mapEmbed = settings?.contact_map_embed || '';
-  const embedUrl = convertToEmbedUrl(mapEmbed);
 
   const contactInfo = [
     { icon: 'phone', label: 'Phone', value: phone },
@@ -101,7 +64,7 @@ export default function ContactSection({ settings }: ContactSectionProps) {
         </div>
 
         {/* Map */}
-        {embedUrl && (
+        {mapEmbed && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -109,7 +72,7 @@ export default function ContactSection({ settings }: ContactSectionProps) {
             className="mt-16 rounded-2xl overflow-hidden border border-charcoal-600"
           >
             <iframe
-              src={embedUrl}
+              src={mapEmbed}
               width="100%"
               height="400"
               style={{ border: 0 }}

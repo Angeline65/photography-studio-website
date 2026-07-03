@@ -7,7 +7,6 @@ import Input from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Input';
 import ImageUpload from '@/components/ui/ImageUpload';
 import toast from 'react-hot-toast';
-import { revalidateSite } from '../actions';
 
 export default function AdminHeroPage() {
   const [loading, setLoading] = useState(true);
@@ -63,7 +62,6 @@ export default function AdminHeroPage() {
       await supabase.from('site_settings').update({ value: update.value }).eq('key', update.key);
     }
 
-    await revalidateSite();
     toast.success('Hero section updated');
     setSaving(false);
     setImageFile(null);

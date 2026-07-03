@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { getSupabase, resetSupabaseClient } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import toast from 'react-hot-toast';
@@ -11,23 +11,17 @@ export default function UpdatePasswordPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [ready, setReady] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    // Reset the singleton so a fresh client is created that can detect
-    // the recovery token in the URL hash fragment
-    resetSupabaseClient();
-
+    // Check if user has a valid session (from the reset link)
     const checkSession = async () => {
       const supabase = getSupabase();
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        toast.error('Invalid or expired reset link. Please request a new one.');
+        toast.error('Invalid or expired reset link');
         router.push('/admin');
-        return;
       }
-      setReady(true);
     };
     checkSession();
   }, [router]);
@@ -58,20 +52,11 @@ export default function UpdatePasswordPage() {
       toast.error(error.message);
     } else {
       toast.success('Password updated successfully!');
-      resetSupabaseClient();
       await supabase.auth.signOut();
       router.push('/admin');
     }
     setLoading(false);
   };
-
-  if (!ready) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-charcoal-900">
-        <div className="animate-spin w-8 h-8 border-2 border-gold-500 border-t-transparent rounded-full" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-charcoal-900 px-6">

@@ -9,7 +9,6 @@ import Input from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 import ImageUpload from '@/components/ui/ImageUpload';
 import toast from 'react-hot-toast';
-import { revalidateSite } from '../actions';
 
 export default function AdminGalleryPage() {
   const [images, setImages] = useState<GalleryImage[]>([]);
@@ -76,7 +75,6 @@ export default function AdminGalleryPage() {
     setNewCategory('');
     setShowNewCategoryInput(false);
     setUploadCategory(slug);
-    await revalidateSite();
     toast.success('Category added');
   }
 
@@ -116,7 +114,6 @@ export default function AdminGalleryPage() {
       setUploadCategory('weddings');
     }
     fetchImages();
-    await revalidateSite();
     toast.success('Category deleted');
   }
 
@@ -173,7 +170,6 @@ export default function AdminGalleryPage() {
       toast.success(`${successCount} image${successCount > 1 ? 's' : ''} uploaded successfully`);
       setUploadKey((k) => k + 1);
       fetchImages();
-      await revalidateSite();
     } else if (failCount > 0) {
       toast.error('No images were uploaded. Check the console for details.');
     }
@@ -198,7 +194,6 @@ export default function AdminGalleryPage() {
     else {
       toast.success('Image deleted');
       fetchImages();
-      await revalidateSite();
     }
   }
 
@@ -223,7 +218,6 @@ export default function AdminGalleryPage() {
       toast.success('Image updated');
       setEditModal(false);
       fetchImages();
-      await revalidateSite();
     }
   }
 

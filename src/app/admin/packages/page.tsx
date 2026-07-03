@@ -7,7 +7,6 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 import toast from 'react-hot-toast';
-import { revalidateSite } from '../actions';
 
 export default function AdminPackagesPage() {
   const [packages, setPackages] = useState<Package[]>([]);
@@ -72,7 +71,6 @@ export default function AdminPackagesPage() {
 
     setModal(false);
     fetchPackages();
-    await revalidateSite();
   }
 
   async function handleDelete(id: string) {
@@ -83,7 +81,6 @@ export default function AdminPackagesPage() {
     else {
       toast.success('Package deleted');
       fetchPackages();
-      await revalidateSite();
     }
   }
 

@@ -9,7 +9,6 @@ import { Textarea } from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 import ImageUpload from '@/components/ui/ImageUpload';
 import toast from 'react-hot-toast';
-import { revalidateSite } from '../actions';
 
 export default function AdminTestimonialsPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -67,7 +66,6 @@ export default function AdminTestimonialsPage() {
 
     setModal(false);
     fetchTestimonials();
-    await revalidateSite();
   }
 
   async function handleDelete(id: string) {
@@ -75,11 +73,7 @@ export default function AdminTestimonialsPage() {
     const supabase = getSupabase();
     const { error } = await supabase.from('testimonials').delete().eq('id', id);
     if (error) toast.error('Failed to delete');
-    else { 
-      toast.success('Deleted'); 
-      fetchTestimonials(); 
-      await revalidateSite();
-    }
+    else { toast.success('Deleted'); fetchTestimonials(); }
   }
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin w-8 h-8 border-2 border-gold-500 border-t-transparent rounded-full" /></div>;
