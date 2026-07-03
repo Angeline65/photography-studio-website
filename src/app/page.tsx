@@ -18,7 +18,7 @@ export default async function HomePage() {
   let testimonials: any[] = [];
 
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
 
     const [settingsRes, imagesRes, packagesRes, testimonialsRes] = await Promise.all([
       supabase.from('site_settings').select('*'),

@@ -8,7 +8,7 @@ export default async function AboutPage() {
   let settings: Record<string, string> = {};
 
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data } = await supabase.from('site_settings').select('*');
     if (data) settings = settingsToRecord(data);
   } catch (error) {

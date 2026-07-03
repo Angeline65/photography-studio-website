@@ -24,8 +24,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
-    // Only redirect if not on login page and not authenticated
-    if (!loading && !user && pathname !== '/admin') {
+    // Only redirect if not on login/update-password page and not authenticated
+    if (!loading && !user && pathname !== '/admin' && pathname !== '/admin/update-password') {
       router.push('/admin');
     }
   }, [user, loading, router, pathname]);

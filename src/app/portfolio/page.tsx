@@ -7,7 +7,7 @@ export default async function PortfolioPage() {
   let images: any[] = [];
 
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data } = await supabase.from('gallery_images').select('*').order('order_index');
     if (data) images = data;
   } catch (error) {

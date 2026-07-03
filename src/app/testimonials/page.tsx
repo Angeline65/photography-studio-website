@@ -7,7 +7,7 @@ export default async function TestimonialsPage() {
   let testimonials: any[] = [];
 
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data } = await supabase.from('testimonials').select('*').order('order_index');
     if (data) testimonials = data;
   } catch (error) {

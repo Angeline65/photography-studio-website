@@ -7,7 +7,7 @@ export default async function ServicesPage() {
   let packages: any[] = [];
 
   try {
-    const supabase = createServerSupabaseClient();
+    const supabase = await createServerSupabaseClient();
     const { data } = await supabase.from('packages').select('*').order('order_index');
     if (data) packages = data;
   } catch (error) {

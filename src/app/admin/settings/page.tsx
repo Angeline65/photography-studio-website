@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import ImageUpload from '@/components/ui/ImageUpload';
 import toast from 'react-hot-toast';
+import { revalidateSite } from '../actions';
 
 export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true);
@@ -75,6 +76,7 @@ export default function AdminSettingsPage() {
       await supabase.from('site_settings').update({ value: update.value }).eq('key', update.key);
     }
 
+    await revalidateSite();
     toast.success('Settings updated');
     setSaving(false);
     setLogoFile(null);

@@ -44,8 +44,9 @@ export default function AdminLoginPage() {
 
     setLoading(true);
     const supabase = getSupabase();
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/admin/update-password`,
+      redirectTo: `${siteUrl}/admin/update-password`,
     });
 
     if (error) {
